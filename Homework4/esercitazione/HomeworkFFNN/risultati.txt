@@ -1,0 +1,718 @@
+StandardScaler
+
+Model: "functional"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer (InputLayer)        │ (None, 81)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 32)             │         2,624 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 24)             │           792 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_2 (Dense)                 │ (None, 16)             │           400 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_3 (Dense)                 │ (None, 8)              │           136 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_4 (Dense)                 │ (None, 5)              │            45 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation (Activation)         │ (None, 5)              │             0 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 3,997 (15.61 KB)
+ Trainable params: 3,997 (15.61 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/7
+704/704 - 1s - 940us/step - loss: 0.9500 - val_loss: 1.6172
+Epoch 2/7
+704/704 - 0s - 592us/step - loss: 0.7200 - val_loss: 1.6120
+Epoch 3/7
+704/704 - 0s - 454us/step - loss: 0.7181 - val_loss: 1.6109
+Epoch 4/7
+704/704 - 0s - 453us/step - loss: 0.7176 - val_loss: 1.6103
+Epoch 5/7
+704/704 - 0s - 451us/step - loss: 0.7174 - val_loss: 1.6102
+Epoch 6/7
+704/704 - 0s - 454us/step - loss: 0.7168 - val_loss: 1.6109
+Epoch 7/7
+704/704 - 0s - 457us/step - loss: 0.7168 - val_loss: 1.6111
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 240us/step
+
+             *** EVALUATION RESULTS ***
+
+        Coverage by attack (positive classes)
+    FN         TP     recall
+     0        204      1.000              DoS GoldenEye
+     0       4626      1.000                   DoS Hulk
+     0         56      1.000           DoS Slowhttptest
+     0        114      1.000              DoS Slowloris
+  ----       ----
+     0       5000      total
+
+Confusion matrix:
+                                prediction
+                     | BENIGN (neg.) |  ATTACK (pos.)
+       --------------|---------------|---------------
+       BENIGN (neg.) | TN =     4993 | FP =         7
+label  --------------|---------------|---------------
+       ATTACK (pos.) | FN =        0 | TP =      5000
+       --------------|---------------|---------------
+Metrics:
+R = 1.000  P = 0.999  F1 score = 0.999  FPR = 0.001
+Model: "functional_1"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer_1 (InputLayer)      │ (None, 81)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_5 (Dense)                 │ (None, 32)             │         2,624 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_6 (Dense)                 │ (None, 24)             │           792 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_7 (Dense)                 │ (None, 16)             │           400 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_8 (Dense)                 │ (None, 8)              │           136 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_9 (Dense)                 │ (None, 5)              │            45 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_1 (Activation)       │ (None, 5)              │             0 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 3,997 (15.61 KB)
+ Trainable params: 3,997 (15.61 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/15
+704/704 - 1s - 811us/step - loss: 0.3777 - val_loss: 0.1233
+Epoch 2/15
+704/704 - 0s - 443us/step - loss: 0.0513 - val_loss: 0.0940
+Epoch 3/15
+704/704 - 0s - 441us/step - loss: 0.0416 - val_loss: 0.0815
+Epoch 4/15
+704/704 - 0s - 444us/step - loss: 0.0375 - val_loss: 0.0778
+Epoch 5/15
+704/704 - 0s - 443us/step - loss: 0.0363 - val_loss: 0.0760
+Epoch 6/15
+704/704 - 0s - 440us/step - loss: 0.0359 - val_loss: 0.0757
+Epoch 7/15
+704/704 - 0s - 484us/step - loss: 0.0353 - val_loss: 0.0755
+Epoch 8/15
+704/704 - 0s - 443us/step - loss: 0.0350 - val_loss: 0.0748
+Epoch 9/15
+704/704 - 0s - 447us/step - loss: 0.0349 - val_loss: 0.0745
+Epoch 10/15
+704/704 - 0s - 444us/step - loss: 0.0347 - val_loss: 0.0769
+Epoch 11/15
+704/704 - 0s - 440us/step - loss: 0.0347 - val_loss: 0.0747
+Epoch 12/15
+704/704 - 0s - 439us/step - loss: 0.0344 - val_loss: 0.0747
+Epoch 13/15
+704/704 - 0s - 455us/step - loss: 0.0344 - val_loss: 0.0750
+Epoch 14/15
+704/704 - 0s - 469us/step - loss: 0.0343 - val_loss: 0.0747
+Epoch 15/15
+704/704 - 0s - 450us/step - loss: 0.0344 - val_loss: 0.0752
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 245us/step
+
+             *** EVALUATION RESULTS ***
+
+        Coverage by attack (positive classes)
+    FN         TP     recall
+     0        204      1.000              DoS GoldenEye
+  4622          4      0.001                   DoS Hulk
+     0         56      1.000           DoS Slowhttptest
+   106          8      0.070              DoS Slowloris
+  ----       ----
+  4728        272      total
+
+Confusion matrix:
+                                prediction
+                     | BENIGN (neg.) |  ATTACK (pos.)
+       --------------|---------------|---------------
+       BENIGN (neg.) | TN =     5000 | FP =         0
+label  --------------|---------------|---------------
+       ATTACK (pos.) | FN =     4728 | TP =       272
+       --------------|---------------|---------------
+Metrics:
+R = 0.054  P = 1.000  F1 score = 0.103  FPR = 0.000
+Model: "functional_2"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer_2 (InputLayer)      │ (None, 81)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_10 (Dense)                │ (None, 32)             │         2,624 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_11 (Dense)                │ (None, 24)             │           792 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_12 (Dense)                │ (None, 16)             │           400 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_13 (Dense)                │ (None, 8)              │           136 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_14 (Dense)                │ (None, 5)              │            45 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_2 (Activation)       │ (None, 5)              │             0 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 3,997 (15.61 KB)
+ Trainable params: 3,997 (15.61 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/30
+704/704 - 1s - 996us/step - loss: 0.4641 - val_loss: 0.1681
+Epoch 2/30
+704/704 - 0s - 453us/step - loss: 0.0671 - val_loss: 0.1343
+Epoch 3/30
+704/704 - 0s - 455us/step - loss: 0.0592 - val_loss: 0.1319
+Epoch 4/30
+704/704 - 0s - 453us/step - loss: 0.0582 - val_loss: 0.1320
+Epoch 5/30
+704/704 - 0s - 454us/step - loss: 0.0577 - val_loss: 0.1312
+Epoch 6/30
+704/704 - 0s - 460us/step - loss: 0.0577 - val_loss: 0.1311
+Epoch 7/30
+704/704 - 0s - 443us/step - loss: 0.0576 - val_loss: 0.1319
+Epoch 8/30
+704/704 - 0s - 447us/step - loss: 0.0577 - val_loss: 0.1306
+Epoch 9/30
+704/704 - 0s - 454us/step - loss: 0.0575 - val_loss: 0.1307
+Epoch 10/30
+704/704 - 0s - 446us/step - loss: 0.0574 - val_loss: 0.1310
+Epoch 11/30
+704/704 - 0s - 452us/step - loss: 0.0575 - val_loss: 0.1312
+Epoch 12/30
+704/704 - 0s - 446us/step - loss: 0.0576 - val_loss: 0.1311
+Epoch 13/30
+704/704 - 0s - 437us/step - loss: 0.0576 - val_loss: 0.1305
+Epoch 14/30
+704/704 - 0s - 459us/step - loss: 0.0577 - val_loss: 0.1304
+Epoch 15/30
+704/704 - 0s - 451us/step - loss: 0.0576 - val_loss: 0.1302
+Epoch 16/30
+704/704 - 0s - 438us/step - loss: 0.0575 - val_loss: 0.1301
+Epoch 17/30
+704/704 - 0s - 443us/step - loss: 0.0575 - val_loss: 0.1310
+Epoch 18/30
+704/704 - 0s - 443us/step - loss: 0.0574 - val_loss: 0.1302
+Epoch 19/30
+704/704 - 0s - 456us/step - loss: 0.0573 - val_loss: 0.1301
+Epoch 20/30
+704/704 - 0s - 439us/step - loss: 0.0573 - val_loss: 0.1301
+Epoch 21/30
+704/704 - 0s - 437us/step - loss: 0.0574 - val_loss: 0.1306
+Epoch 22/30
+704/704 - 0s - 440us/step - loss: 0.0572 - val_loss: 0.1316
+Epoch 23/30
+704/704 - 0s - 441us/step - loss: 0.0570 - val_loss: 0.1312
+Epoch 24/30
+704/704 - 0s - 444us/step - loss: 0.0570 - val_loss: 0.1309
+Epoch 25/30
+704/704 - 0s - 442us/step - loss: 0.0571 - val_loss: 0.1320
+Epoch 26/30
+704/704 - 0s - 442us/step - loss: 0.0568 - val_loss: 0.1313
+Epoch 27/30
+704/704 - 0s - 462us/step - loss: 0.0570 - val_loss: 0.1315
+Epoch 28/30
+704/704 - 0s - 458us/step - loss: 0.0568 - val_loss: 0.1318
+Epoch 29/30
+704/704 - 0s - 461us/step - loss: 0.0569 - val_loss: 0.1301
+Epoch 30/30
+704/704 - 0s - 467us/step - loss: 0.0568 - val_loss: 0.1309
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 249us/step
+
+             *** EVALUATION RESULTS ***
+
+        Coverage by attack (positive classes)
+    FN         TP     recall
+     0        204      1.000              DoS GoldenEye
+    17       4609      0.996                   DoS Hulk
+     0         56      1.000           DoS Slowhttptest
+     0        114      1.000              DoS Slowloris
+  ----       ----
+    17       4983      total
+
+Confusion matrix:
+                                prediction
+                     | BENIGN (neg.) |  ATTACK (pos.)
+       --------------|---------------|---------------
+       BENIGN (neg.) | TN =     5000 | FP =         0
+label  --------------|---------------|---------------
+       ATTACK (pos.) | FN =       17 | TP =      4983
+       --------------|---------------|---------------
+Metrics:
+R = 0.997  P = 1.000  F1 score = 0.998  FPR = 0.000
+
+
+MinMaxScaler
+
+Model: "functional"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer (InputLayer)        │ (None, 81)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 32)             │         2,624 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 24)             │           792 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_2 (Dense)                 │ (None, 16)             │           400 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_3 (Dense)                 │ (None, 8)              │           136 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_4 (Dense)                 │ (None, 5)              │            45 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation (Activation)         │ (None, 5)              │             0 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 3,997 (15.61 KB)
+ Trainable params: 3,997 (15.61 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/7
+704/704 - 1s - 943us/step - loss: 0.7066 - val_loss: 0.2805
+Epoch 2/7
+704/704 - 0s - 458us/step - loss: 0.1101 - val_loss: 0.1792
+Epoch 3/7
+704/704 - 0s - 456us/step - loss: 0.0799 - val_loss: 0.1599
+Epoch 4/7
+704/704 - 0s - 457us/step - loss: 0.0726 - val_loss: 0.1477
+Epoch 5/7
+704/704 - 0s - 458us/step - loss: 0.0680 - val_loss: 0.1441
+Epoch 6/7
+704/704 - 0s - 457us/step - loss: 0.0660 - val_loss: 0.1426
+Epoch 7/7
+704/704 - 0s - 461us/step - loss: 0.0650 - val_loss: 0.1405
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 241us/step
+
+             *** EVALUATION RESULTS ***
+
+        Coverage by attack (positive classes)
+    FN         TP     recall
+     9        195      0.956              DoS GoldenEye
+     0       4626      1.000                   DoS Hulk
+     3         53      0.946           DoS Slowhttptest
+     5        109      0.956              DoS Slowloris
+  ----       ----
+    17       4983      total
+
+Confusion matrix:
+                                prediction
+                     | BENIGN (neg.) |  ATTACK (pos.)
+       --------------|---------------|---------------
+       BENIGN (neg.) | TN =     4988 | FP =        12
+label  --------------|---------------|---------------
+       ATTACK (pos.) | FN =       17 | TP =      4983
+       --------------|---------------|---------------
+Metrics:
+R = 0.997  P = 0.998  F1 score = 0.997  FPR = 0.002
+Model: "functional_1"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer_1 (InputLayer)      │ (None, 81)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_5 (Dense)                 │ (None, 32)             │         2,624 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_6 (Dense)                 │ (None, 24)             │           792 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_7 (Dense)                 │ (None, 16)             │           400 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_8 (Dense)                 │ (None, 8)              │           136 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_9 (Dense)                 │ (None, 5)              │            45 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_1 (Activation)       │ (None, 5)              │             0 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 3,997 (15.61 KB)
+ Trainable params: 3,997 (15.61 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/15
+704/704 - 1s - 810us/step - loss: 0.6186 - val_loss: 0.2599
+Epoch 2/15
+704/704 - 0s - 442us/step - loss: 0.0917 - val_loss: 0.1201
+Epoch 3/15
+704/704 - 0s - 442us/step - loss: 0.0506 - val_loss: 0.0895
+Epoch 4/15
+704/704 - 0s - 442us/step - loss: 0.0405 - val_loss: 0.0812
+Epoch 5/15
+704/704 - 0s - 439us/step - loss: 0.0366 - val_loss: 0.0783
+Epoch 6/15
+704/704 - 0s - 441us/step - loss: 0.0348 - val_loss: 0.0769
+Epoch 7/15
+704/704 - 0s - 441us/step - loss: 0.0337 - val_loss: 0.0761
+Epoch 8/15
+704/704 - 0s - 440us/step - loss: 0.0329 - val_loss: 0.0785
+Epoch 9/15
+704/704 - 0s - 442us/step - loss: 0.0322 - val_loss: 0.0806
+Epoch 10/15
+704/704 - 0s - 442us/step - loss: 0.0317 - val_loss: 0.0787
+Epoch 11/15
+704/704 - 0s - 443us/step - loss: 0.0312 - val_loss: 0.0807
+Epoch 12/15
+704/704 - 0s - 440us/step - loss: 0.0307 - val_loss: 0.0759
+Epoch 13/15
+704/704 - 0s - 440us/step - loss: 0.0303 - val_loss: 0.0763
+Epoch 14/15
+704/704 - 0s - 441us/step - loss: 0.0300 - val_loss: 0.0727
+Epoch 15/15
+704/704 - 0s - 441us/step - loss: 0.0295 - val_loss: 0.0705
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 242us/step
+
+             *** EVALUATION RESULTS ***
+
+        Coverage by attack (positive classes)
+    FN         TP     recall
+     4        200      0.980              DoS GoldenEye
+  3986        640      0.138                   DoS Hulk
+     0         56      1.000           DoS Slowhttptest
+     8        106      0.930              DoS Slowloris
+  ----       ----
+  3998       1002      total
+
+Confusion matrix:
+                                prediction
+                     | BENIGN (neg.) |  ATTACK (pos.)
+       --------------|---------------|---------------
+       BENIGN (neg.) | TN =     4995 | FP =         5
+label  --------------|---------------|---------------
+       ATTACK (pos.) | FN =     3998 | TP =      1002
+       --------------|---------------|---------------
+Metrics:
+R = 0.200  P = 0.995  F1 score = 0.334  FPR = 0.001
+Model: "functional_2"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer_2 (InputLayer)      │ (None, 81)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_10 (Dense)                │ (None, 32)             │         2,624 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_11 (Dense)                │ (None, 24)             │           792 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_12 (Dense)                │ (None, 16)             │           400 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_13 (Dense)                │ (None, 8)              │           136 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_14 (Dense)                │ (None, 5)              │            45 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_2 (Activation)       │ (None, 5)              │             0 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 3,997 (15.61 KB)
+ Trainable params: 3,997 (15.61 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/30
+704/704 - 1s - 918us/step - loss: 0.6589 - val_loss: 0.2968
+Epoch 2/30
+704/704 - 0s - 445us/step - loss: 0.1150 - val_loss: 0.2078
+Epoch 3/30
+704/704 - 0s - 450us/step - loss: 0.0801 - val_loss: 0.1529
+Epoch 4/30
+704/704 - 0s - 449us/step - loss: 0.0661 - val_loss: 0.1328
+Epoch 5/30
+704/704 - 0s - 435us/step - loss: 0.0581 - val_loss: 0.1196
+Epoch 6/30
+704/704 - 0s - 449us/step - loss: 0.0532 - val_loss: 0.1130
+Epoch 7/30
+704/704 - 0s - 445us/step - loss: 0.0508 - val_loss: 0.1098
+Epoch 8/30
+704/704 - 0s - 447us/step - loss: 0.0491 - val_loss: 0.1058
+Epoch 9/30
+704/704 - 0s - 443us/step - loss: 0.0478 - val_loss: 0.1052
+Epoch 10/30
+704/704 - 0s - 464us/step - loss: 0.0468 - val_loss: 0.1022
+Epoch 11/30
+704/704 - 0s - 443us/step - loss: 0.0463 - val_loss: 0.0980
+Epoch 12/30
+704/704 - 0s - 444us/step - loss: 0.0458 - val_loss: 0.1010
+Epoch 13/30
+704/704 - 0s - 446us/step - loss: 0.0454 - val_loss: 0.1012
+Epoch 14/30
+704/704 - 0s - 444us/step - loss: 0.0452 - val_loss: 0.1009
+Epoch 15/30
+704/704 - 0s - 444us/step - loss: 0.0450 - val_loss: 0.1027
+Epoch 16/30
+704/704 - 0s - 443us/step - loss: 0.0449 - val_loss: 0.0964
+Epoch 17/30
+704/704 - 0s - 445us/step - loss: 0.0448 - val_loss: 0.0962
+Epoch 18/30
+704/704 - 0s - 445us/step - loss: 0.0446 - val_loss: 0.0960
+Epoch 19/30
+704/704 - 0s - 444us/step - loss: 0.0444 - val_loss: 0.0961
+Epoch 20/30
+704/704 - 0s - 443us/step - loss: 0.0443 - val_loss: 0.0966
+Epoch 21/30
+704/704 - 0s - 455us/step - loss: 0.0443 - val_loss: 0.0962
+Epoch 22/30
+704/704 - 0s - 457us/step - loss: 0.0441 - val_loss: 0.0953
+Epoch 23/30
+704/704 - 0s - 449us/step - loss: 0.0444 - val_loss: 0.0945
+Epoch 24/30
+704/704 - 0s - 483us/step - loss: 0.0443 - val_loss: 0.0947
+Epoch 25/30
+704/704 - 0s - 466us/step - loss: 0.0439 - val_loss: 0.0940
+Epoch 26/30
+704/704 - 0s - 465us/step - loss: 0.0440 - val_loss: 0.0942
+Epoch 27/30
+704/704 - 0s - 541us/step - loss: 0.0440 - val_loss: 0.0942
+Epoch 28/30
+704/704 - 0s - 471us/step - loss: 0.0439 - val_loss: 0.0941
+Epoch 29/30
+704/704 - 0s - 449us/step - loss: 0.0437 - val_loss: 0.0938
+Epoch 30/30
+704/704 - 0s - 454us/step - loss: 0.0436 - val_loss: 0.0941
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 260us/step
+
+             *** EVALUATION RESULTS ***
+
+        Coverage by attack (positive classes)
+    FN         TP     recall
+     1        203      0.995              DoS GoldenEye
+  3031       1595      0.345                   DoS Hulk
+     0         56      1.000           DoS Slowhttptest
+   107          7      0.061              DoS Slowloris
+  ----       ----
+  3139       1861      total
+
+Confusion matrix:
+                                prediction
+                     | BENIGN (neg.) |  ATTACK (pos.)
+       --------------|---------------|---------------
+       BENIGN (neg.) | TN =     4989 | FP =        11
+label  --------------|---------------|---------------
+       ATTACK (pos.) | FN =     3139 | TP =      1861
+       --------------|---------------|---------------
+Metrics:
+R = 0.372  P = 0.994  F1 score = 0.542  FPR = 0.002
+
+
+MaxAbsScaler
+
+Model: "functional"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer (InputLayer)        │ (None, 81)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 32)             │         2,624 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 24)             │           792 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_2 (Dense)                 │ (None, 16)             │           400 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_3 (Dense)                 │ (None, 8)              │           136 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_4 (Dense)                 │ (None, 5)              │            45 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation (Activation)         │ (None, 5)              │             0 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 3,997 (15.61 KB)
+ Trainable params: 3,997 (15.61 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/7
+704/704 - 1s - 972us/step - loss: 1.1409 - val_loss: 0.1655
+Epoch 2/7
+704/704 - 0s - 470us/step - loss: 0.9615 - val_loss: 0.1357
+Epoch 3/7
+704/704 - 0s - 558us/step - loss: 0.9549 - val_loss: 0.1340
+Epoch 4/7
+704/704 - 0s - 469us/step - loss: 0.9539 - val_loss: 0.1322
+Epoch 5/7
+704/704 - 0s - 450us/step - loss: 0.9489 - val_loss: 0.1004
+Epoch 6/7
+704/704 - 0s - 449us/step - loss: 0.9382 - val_loss: 0.0844
+Epoch 7/7
+704/704 - 0s - 447us/step - loss: 0.9310 - val_loss: 0.0878
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 392us/step
+
+             *** EVALUATION RESULTS ***
+
+        Coverage by attack (positive classes)
+    FN         TP     recall
+     0        204      1.000              DoS GoldenEye
+     0       4626      1.000                   DoS Hulk
+     0         56      1.000           DoS Slowhttptest
+     0        114      1.000              DoS Slowloris
+  ----       ----
+     0       5000      total
+
+Confusion matrix:
+                                prediction
+                     | BENIGN (neg.) |  ATTACK (pos.)
+       --------------|---------------|---------------
+       BENIGN (neg.) | TN =        0 | FP =      5000
+label  --------------|---------------|---------------
+       ATTACK (pos.) | FN =        0 | TP =      5000
+       --------------|---------------|---------------
+Metrics:
+R = 1.000  P = 0.500  F1 score = 0.667  FPR = 1.000
+Model: "functional_1"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer_1 (InputLayer)      │ (None, 81)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_5 (Dense)                 │ (None, 32)             │         2,624 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_6 (Dense)                 │ (None, 24)             │           792 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_7 (Dense)                 │ (None, 16)             │           400 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_8 (Dense)                 │ (None, 8)              │           136 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_9 (Dense)                 │ (None, 5)              │            45 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_1 (Activation)       │ (None, 5)              │             0 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 3,997 (15.61 KB)
+ Trainable params: 3,997 (15.61 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/15
+704/704 - 1s - 970us/step - loss: 0.6612 - val_loss: 0.2742
+Epoch 2/15
+704/704 - 0s - 441us/step - loss: 0.1079 - val_loss: 0.1444
+Epoch 3/15
+704/704 - 0s - 437us/step - loss: 0.0482 - val_loss: 0.0693
+Epoch 4/15
+704/704 - 0s - 438us/step - loss: 0.0285 - val_loss: 0.0481
+Epoch 5/15
+704/704 - 0s - 445us/step - loss: 0.0212 - val_loss: 0.0370
+Epoch 6/15
+704/704 - 0s - 436us/step - loss: 0.0176 - val_loss: 0.0327
+Epoch 7/15
+704/704 - 0s - 437us/step - loss: 0.0156 - val_loss: 0.0297
+Epoch 8/15
+704/704 - 0s - 445us/step - loss: 0.0143 - val_loss: 0.0284
+Epoch 9/15
+704/704 - 0s - 455us/step - loss: 0.0132 - val_loss: 0.0248
+Epoch 10/15
+704/704 - 0s - 437us/step - loss: 0.0124 - val_loss: 0.0232
+Epoch 11/15
+704/704 - 0s - 445us/step - loss: 0.0117 - val_loss: 0.0209
+Epoch 12/15
+704/704 - 0s - 449us/step - loss: 0.0112 - val_loss: 0.0194
+Epoch 13/15
+704/704 - 0s - 439us/step - loss: 0.0108 - val_loss: 0.0187
+Epoch 14/15
+704/704 - 0s - 435us/step - loss: 0.0105 - val_loss: 0.0171
+Epoch 15/15
+704/704 - 0s - 437us/step - loss: 0.0102 - val_loss: 0.0189
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 241us/step
+
+             *** EVALUATION RESULTS ***
+
+        Coverage by attack (positive classes)
+    FN         TP     recall
+     2        202      0.990              DoS GoldenEye
+  4110        516      0.112                   DoS Hulk
+    51          5      0.089           DoS Slowhttptest
+   114          0      0.000              DoS Slowloris
+  ----       ----
+  4277        723      total
+
+Confusion matrix:
+                                prediction
+                     | BENIGN (neg.) |  ATTACK (pos.)
+       --------------|---------------|---------------
+       BENIGN (neg.) | TN =     4999 | FP =         1
+label  --------------|---------------|---------------
+       ATTACK (pos.) | FN =     4277 | TP =       723
+       --------------|---------------|---------------
+Metrics:
+R = 0.145  P = 0.999  F1 score = 0.253  FPR = 0.000
+Model: "functional_2"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer_2 (InputLayer)      │ (None, 81)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_10 (Dense)                │ (None, 32)             │         2,624 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_11 (Dense)                │ (None, 24)             │           792 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_12 (Dense)                │ (None, 16)             │           400 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_13 (Dense)                │ (None, 8)              │           136 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_14 (Dense)                │ (None, 5)              │            45 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_2 (Activation)       │ (None, 5)              │             0 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 3,997 (15.61 KB)
+ Trainable params: 3,997 (15.61 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/30
+704/704 - 1s - 960us/step - loss: 0.6943 - val_loss: 0.3062
+Epoch 2/30
+704/704 - 0s - 441us/step - loss: 0.1211 - val_loss: 0.2205
+Epoch 3/30
+704/704 - 0s - 442us/step - loss: 0.0851 - val_loss: 0.1609
+Epoch 4/30
+704/704 - 0s - 443us/step - loss: 0.0674 - val_loss: 0.1340
+Epoch 5/30
+704/704 - 0s - 441us/step - loss: 0.0582 - val_loss: 0.1224
+Epoch 6/30
+704/704 - 0s - 440us/step - loss: 0.0535 - val_loss: 0.1112
+Epoch 7/30
+704/704 - 0s - 446us/step - loss: 0.0507 - val_loss: 0.1072
+Epoch 8/30
+704/704 - 0s - 472us/step - loss: 0.0493 - val_loss: 0.1052
+Epoch 9/30
+704/704 - 0s - 438us/step - loss: 0.0482 - val_loss: 0.1035
+Epoch 10/30
+704/704 - 0s - 465us/step - loss: 0.0472 - val_loss: 0.1030
+Epoch 11/30
+704/704 - 0s - 471us/step - loss: 0.0463 - val_loss: 0.1015
+Epoch 12/30
+704/704 - 0s - 443us/step - loss: 0.0458 - val_loss: 0.1010
+Epoch 13/30
+704/704 - 0s - 448us/step - loss: 0.0453 - val_loss: 0.0984
+Epoch 14/30
+704/704 - 0s - 470us/step - loss: 0.0448 - val_loss: 0.0989
+Epoch 15/30
+704/704 - 0s - 449us/step - loss: 0.0447 - val_loss: 0.1009
+Epoch 16/30
+704/704 - 0s - 499us/step - loss: 0.0445 - val_loss: 0.0984
+Epoch 17/30
+704/704 - 0s - 444us/step - loss: 0.0443 - val_loss: 0.0955
+Epoch 18/30
+704/704 - 0s - 501us/step - loss: 0.0442 - val_loss: 0.0947
+Epoch 19/30
+704/704 - 0s - 451us/step - loss: 0.0441 - val_loss: 0.0950
+Epoch 20/30
+704/704 - 0s - 441us/step - loss: 0.0439 - val_loss: 0.0944
+Epoch 21/30
+704/704 - 0s - 440us/step - loss: 0.0439 - val_loss: 0.0948
+Epoch 22/30
+704/704 - 0s - 473us/step - loss: 0.0437 - val_loss: 0.0958
+Epoch 23/30
+704/704 - 0s - 545us/step - loss: 0.0438 - val_loss: 0.0944
+Epoch 24/30
+704/704 - 0s - 437us/step - loss: 0.0436 - val_loss: 0.0960
+Epoch 25/30
+704/704 - 0s - 434us/step - loss: 0.0436 - val_loss: 0.0951
+Epoch 26/30
+704/704 - 0s - 440us/step - loss: 0.0435 - val_loss: 0.0942
+Epoch 27/30
+704/704 - 0s - 434us/step - loss: 0.0435 - val_loss: 0.0942
+Epoch 28/30
+704/704 - 0s - 439us/step - loss: 0.0434 - val_loss: 0.0938
+Epoch 29/30
+704/704 - 0s - 437us/step - loss: 0.0433 - val_loss: 0.0950
+Epoch 30/30
+704/704 - 0s - 437us/step - loss: 0.0434 - val_loss: 0.0931
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 244us/step
+
+             *** EVALUATION RESULTS ***
+
+        Coverage by attack (positive classes)
+    FN         TP     recall
+     0        204      1.000              DoS GoldenEye
+  4188        438      0.095                   DoS Hulk
+     0         56      1.000           DoS Slowhttptest
+    35         79      0.693              DoS Slowloris
+  ----       ----
+  4223        777      total
+
+Confusion matrix:
+                                prediction
+                     | BENIGN (neg.) |  ATTACK (pos.)
+       --------------|---------------|---------------
+       BENIGN (neg.) | TN =     4989 | FP =        11
+label  --------------|---------------|---------------
+       ATTACK (pos.) | FN =     4223 | TP =       777
+       --------------|---------------|---------------
+Metrics:
+R = 0.155  P = 0.986  F1 score = 0.268  FPR = 0.002
